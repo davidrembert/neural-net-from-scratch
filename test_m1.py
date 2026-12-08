@@ -1,20 +1,15 @@
 from engine import Value
 
-a = Value(2.0, label="a")
-b = Value(-3.0, label="b")
-c = Value(10.0, label="c")
-f = Value(-2.0, label="f")
+x1 = Value(2.0, label="x1")
+x2 = Value(0.0, label="x2")
+w1 = Value(-3.0, label="w1")
+w2 = Value(1.0, label="w2")
+b = Value(6.8813735870195432, label="b")
 
-e = a * b
-e.label = "e"
-d = e + c
-d.label = "d"
-L = d * f
-L.label = "L"
+n = x1*w1 + x2*w2 + b
+o = n.tanh()
+o.backward()
 
-print(L)
-print(L._op)
-print(L._prev)
 
 from viz import draw_dot
-draw_dot(L).render('graph', view=True)
+draw_dot(o).render('graph', view=True)
