@@ -13,6 +13,7 @@ class Value:
         return f"Value(data={self.data})"
 
     def __add__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
         out = Value(self.data + other.data, _children=(self, other), _op="+")
 
         def _backward():
@@ -21,12 +22,37 @@ class Value:
         out._backward = _backward
         return out
 
+    def __radd__(self, other):
+        out = self + other
+        return out
+
     def __mul__(self, other):
+        other = other if isinstance(other, Value) else Value(other)
         out = Value(self.data * other.data, _children=(self, other), _op="*")
 
         def _backward():
             self.grad += other.data * out.grad
             other.grad += self.data * out.grad
+        out._backward = _backward
+        return out
+
+    def __rmul__(self, other):
+        out = self * other
+        return out
+
+    def __neg__(self):
+        out = self * -1
+        return out
+
+    def __sub__(self, other):
+        out = self + (-other)
+        return out
+
+    def __pow__(self, other):
+        out = Value(self.data**other, _children=(self, ), _op="**")
+
+        def _backward():
+            self.grad += other * self.data**(other - 1) * out.grad
         out._backward = _backward
         return out
 
