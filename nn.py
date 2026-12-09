@@ -12,6 +12,13 @@ class Neuron:
         out = raw.tanh()
         return out
 
+    def parameters(self):
+        params = []
+        for w in self.w:
+            params.append(w)
+        params.append(self.b)
+        return params
+
 
 class Layer:
 
@@ -21,6 +28,12 @@ class Layer:
     def __call__(self, x):
         out = [n(x) for n in self.neurons]
         return out[0] if len(out) == 1 else out
+
+    def parameters(self):
+        params = []
+        for n in self.neurons:
+            params.extend(n.parameters())
+        return params
 
 
 class MLP:
@@ -33,4 +46,9 @@ class MLP:
         for layer in self.layers:
             x = layer(x)
         return x
-            
+
+    def parameters(self):
+        params = []
+        for l in self.layers:
+            params.extend(l.parameters())
+        return params
