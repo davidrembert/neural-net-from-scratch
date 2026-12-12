@@ -48,6 +48,11 @@ class Value:
         out = self + (-other)
         return out
 
+    def __rsub__(self, other):
+        other = Value(other)
+        out = other - self
+        return out
+
     def __pow__(self, other):
         out = Value(self.data**other, _children=(self, ), _op="**")
 
