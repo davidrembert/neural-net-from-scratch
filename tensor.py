@@ -1,0 +1,57 @@
+import numpy as np
+
+class Tensor:
+    def __init__(self, data, _children=(), _op=""):
+        self.data = np.array(data, dtype=float)
+        self._prev = set(_children)
+        self._op = _op
+        self.grad = np.zeros_like(self.data)
+        self._backward = lambda: None
+
+    def __repr__(self):
+        return f"Tensor(data={self.data})"
+
+    def __add__(self, other):
+        out = Tensor(self.data + other.data, _children=(self, other), _op="+")
+
+        def _backward():
+            self.grad += 1.0 * out.grad
+            other.grad += 1.0 * out.grad
+
+        out._backward = _backward
+        return out
+
+    def __mul__(self, other):
+        out = Tensor(self.data * other.data, _children=(self, other), _op="*")
+
+        def _backward():
+            self.grad += other.data * out.grad
+            other.grad += self.data * out.grad
+
+        out._backward = _backward
+        return out
+
+    def sum(self):
+        out = Tensor(self.data.sum(), _children=(self, ), _op="sum")
+
+        def _backward():
+            self.grad += 1.0 * out.grad
+
+        out._backward = _backward
+        return out
+
+    def backward(self):
+        topo = []
+        visited = set()
+        def topo_search(n):
+            if n not in visited:
+                visited.add(n)
+                children = n._prev
+                for child in children:
+                    topo_search(child)
+                topo.append(n)
+        topo_search(self)
+
+        self.grad = np.ones_like(self.data)
+        for node in reversed(topo):
+            node._backward()

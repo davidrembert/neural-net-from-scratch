@@ -1,4 +1,6 @@
 from engine import Value
+from tensor import Tensor
+import numpy as np
 
 def gradcheck(f, xs, h=1e-6):
     vals = []
@@ -29,6 +31,32 @@ def gradcheck(f, xs, h=1e-6):
 
     return ok
 
+def gradcheck_tensor(f, xs, h=1e-6):
+    xs = [np.array(x, dtype=float) for x in xs]
+    tens = []
+    for i in range(len(xs)):
+        tens.append(Tensor(xs[i]))
+    r = f(*tens)
+    r.backward()
 
-print(gradcheck(lambda a, b: (a * b + a).tanh(), [0.5, -0.3]))
-print(gradcheck(lambda a: 1 - a, [3]))
+    ok = True
+    for i in range(len(xs)):
+        for s in np.ndindex(xs[i].shape):
+            plus = [x.copy() for x in xs]
+            plus[i][s] += h
+            for t in range(len(plus)):
+                plus[t] = Tensor(plus[t])
+            minus = [x.copy() for x in xs]
+            minus[i][s] -= h
+            for t in range(len(minus)):
+                minus[t] = Tensor(minus[t])
+            rp = f(*plus)
+            rm = f(*minus)
+            if abs((rp.data - rm.data) / (2*h) - tens[i].grad[s]) > 1e-5:
+                print(i, s, (rp.data - rm.data) / (2*h), tens[i].grad[s])
+                ok = False
+
+    return ok
+
+
+
