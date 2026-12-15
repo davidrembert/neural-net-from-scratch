@@ -15,8 +15,14 @@ class Tensor:
         out = Tensor(self.data + other.data, _children=(self, other), _op="+")
 
         def _backward():
-            self.grad += 1.0 * out.grad
-            other.grad += 1.0 * out.grad
+            gs = out.grad
+            if gs.shape != self.data.shape:
+                gs = gs.sum(axis=0)
+            go = out.grad
+            if go.shape != other.data.shape:
+                go = go.sum(axis=0)
+            self.grad += gs
+            other.grad += go
 
         out._backward = _backward
         return out
