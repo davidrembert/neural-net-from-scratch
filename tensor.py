@@ -31,6 +31,16 @@ class Tensor:
         out._backward = _backward
         return out
 
+    def __matmul__(self, other):
+        out = Tensor(self.data @ other.data, _children=(self, other), _op="@")
+
+        def _backward():
+            self.grad += out.grad @ other.data.T
+            other.grad += self.data.T @ out.grad
+
+        out._backward = _backward
+        return out
+
     def sum(self):
         out = Tensor(self.data.sum(), _children=(self, ), _op="sum")
 
