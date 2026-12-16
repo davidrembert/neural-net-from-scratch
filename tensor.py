@@ -23,7 +23,6 @@ class Tensor:
                 go = go.sum(axis=0)
             self.grad += gs
             other.grad += go
-
         out._backward = _backward
         return out
 
@@ -33,7 +32,6 @@ class Tensor:
         def _backward():
             self.grad += other.data * out.grad
             other.grad += self.data * out.grad
-
         out._backward = _backward
         return out
 
@@ -43,16 +41,55 @@ class Tensor:
         def _backward():
             self.grad += out.grad @ other.data.T
             other.grad += self.data.T @ out.grad
-
         out._backward = _backward
         return out
 
+    def __neg__(self):
+        out = Tensor(-self.data, _children=(self, ), _op="neg")
+
+        def _backward():
+            self.grad += -out.grad
+        out._backward = _backward
+        return out
+
+    def __sub__(self, other):
+        out = Tensor(self.data + (-other.data), _children=(self, other), _op="-")
+
+        def _backward():
+            self.grad += out.grad
+            other.grad += -out.grad
+        out._backward = _backward
+        return out
+
+    def __pow__(self, n):
+        out = Tensor(self.data ** n, _children=(self, ), _op="**")
+
+        def _backward():
+            self.grad += n * self.data ** (n - 1) * out.grad
+        out._backward = _backward
+        return out
+
+    def tanh(self):
+        out = Tensor(np.tanh(self.data), _children=(self, ), _op="tanh")
+
+        def _backward():
+            self.grad += (1 - out.data**2) * out.grad
+        out._backward = _backward
+        return out
+
+    def mean(self):
+        out = Tensor(self.data.mean(), _children=(self, ), _op="mean")
+
+        def _backward():
+            self.grad += (out.grad / self.data.size)
+        out._backward = _backward
+        return out
+        
     def sum(self):
         out = Tensor(self.data.sum(), _children=(self, ), _op="sum")
 
         def _backward():
             self.grad += 1.0 * out.grad
-
         out._backward = _backward
         return out
 
