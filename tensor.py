@@ -93,6 +93,24 @@ class Tensor:
         out._backward = _backward
         return out
 
+    def cross_entropy(self, labels):
+        wm = self.data - self.data.max(axis=1, keepdims=True)
+        e = np.exp(wm)
+        s = e.sum(axis=1, keepdims=True)
+        p = e / s
+        l = p[np.arange(len(labels)), labels]
+        L = -np.log(l).mean()
+        out = Tensor(L, _children=(self, ), _op="ce")
+
+        def _backward():
+            g = p.copy()
+            g[np.arange(len(labels)), labels] -= 1
+            g = g / len(labels)
+            self.grad += g * out.grad
+        out._backward = _backward
+        return out
+
+
     def backward(self):
         topo = []
         visited = set()
