@@ -39,6 +39,9 @@ for e in range(15):
     print(f"Epoch {e}: loss {loss:.3f}, validation accuracy {acc:.1%}")
 
 
+n.save("params.npz")
+
+
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
 ax1.plot(loss_history)
 ax1.set(title="Training loss", xlabel="Epoch")

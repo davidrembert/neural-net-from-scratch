@@ -32,3 +32,12 @@ class MLP:
         for l in self.layers:
             params.extend(l.parameters())
         return params
+
+    def save(self, path):
+        arrays = [p.data for p in self.parameters()]
+        np.savez(path, *arrays)
+
+    def load(self, path):
+        d = np.load(path)
+        for i, p in enumerate(self.parameters()):
+            p.data = d[f"arr_{i}"]
