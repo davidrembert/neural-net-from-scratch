@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw a digit | Neural net from scratch</title>
+<meta name="description" content="Draw a digit and watch a neural network, built from scratch in NumPy, figure out what it is.">
+<meta name="theme-color" content="#0f1011">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Draw a digit, watch my neural net think">
+<meta property="og:description" content="I built a neural network from scratch in NumPy. Draw a digit and watch it figure out what it is.">
+<meta property="og:url" content="https://davidrembert.github.io/neural-net-from-scratch/">
+<meta property="og:image" content="https://davidrembert.github.io/neural-net-from-scratch/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Draw a digit</h1>
+    <p>The neural network that guesses it is mine, built from scratch in NumPy.</p>
+  </header>
+
+  <div id="stage">
+    <canvas id="lines"></canvas>
+    <canvas id="top"></canvas>
+    <div id="pad" role="img" aria-label="Drawing area. Draw a digit from 0 to 9 here."></div>
+    <button id="guess" disabled>Guess</button>
+    <button id="clear">Clear</button>
+    <div id="digits"></div>
+  </div>
+
+  <footer>
+    <p id="hint" role="status"></p>
+    <p><a href="https://github.com/davidrembert/neural-net-from-scratch">Code on GitHub</a></p>
+  </footer>
+</main>
+<script src="net.js"></script>
+<script src="lines.js"></script>
+<script src="view.js"></script>
+<script src="draw.js"></script>
+</body>
+</html>
