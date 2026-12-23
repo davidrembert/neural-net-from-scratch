@@ -4,7 +4,9 @@ A neural network that recognizes handwritten digits, built from raw Python and N
 
 **98.01% accuracy on the MNIST test set**, 10,000 images the network had never seen. I measured it once, after everything else was decided.
 
-![Learning curve](learning_curve.png)
+**[Try it yourself](https://davidrembert.github.io/neural-net-from-scratch/)**: draw a digit and watch the network guess it, right in your browser.
+
+[![Drawing a 3 and watching the network recognize it](demo.gif)](https://davidrembert.github.io/neural-net-from-scratch/)
 
 ## Why I built this
 
@@ -25,6 +27,8 @@ I built the engine twice.
 | **Speedup** | **about 50,000x** |
 
 The final network is 784 → 256 → 128 → 10 with ReLU, 235,146 parameters in total. It trains with softmax cross-entropy and mini-batches of 64 for 15 epochs, which takes a few seconds on my MacBook Air.
+
+![Learning curve](learning_curve.png)
 
 ## Are the gradients right?
 
@@ -75,3 +79,5 @@ python evaluate.py
 I learned the basics from Andrej Karpathy's [micrograd video](https://www.youtube.com/watch?v=VMj-3S1tku0), and `viz.py` is his. The Tensor engine and everything for MNIST go beyond the video.
 
 I wrote the engines, the networks and the training code myself. An AI tutor explained concepts along the way, and when I was really stuck it gave me hints and helped me debug. For the benchmark, the plots and the PyTorch comparison I leaned on AI a lot more, because they only check the network and aren't part of it.
+
+The demo page was built with AI too: I decided how it should look and work, and AI wrote the code. The network running in it is the one I built and trained myself.
