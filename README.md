@@ -62,7 +62,7 @@ What I'm most proud of is that it didn't just memorize the images. It is only nu
 ## Run it
 
 ```bash
-git clone https://github.com/davidrembert7-ops/neural-net-from-scratch.git
+git clone https://github.com/davidrembert/neural-net-from-scratch.git
 cd neural-net-from-scratch
 pip install -r requirements.txt
 python evaluate.py
