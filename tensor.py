@@ -77,6 +77,14 @@ class Tensor:
         out._backward = _backward
         return out
 
+    def relu(self):
+        out = Tensor(np.maximum(0, self.data), _children=(self, ), _op="relu")
+
+        def _backward():
+            self.grad += (self.data > 0) * out.grad
+        out._backward = _backward
+        return out
+
     def mean(self):
         out = Tensor(self.data.mean(), _children=(self, ), _op="mean")
 

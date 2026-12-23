@@ -5,11 +5,11 @@ import numpy as np
 class Linear:
 
     def __init__(self, nin, nout):
-        self.w = Tensor(np.random.uniform(-1, 1, (nin, nout)))
-        self.b = Tensor(np.random.uniform(-1, 1, (nout,)))
+        self.w = Tensor(np.random.randn(nin, nout) * np.sqrt(1 / nin))
+        self.b = Tensor(np.zeros(nout))
 
     def __call__(self, x):
-        out = (x @ self.w + self.b).tanh()
+        out = (x @ self.w + self.b)
         return out
 
     def parameters(self):
@@ -23,9 +23,9 @@ class MLP:
         self.layers = [Linear(tl[i], tl[i+1]) for i in range(len(nouts))]
 
     def __call__(self, x):
-        for layer in self.layers:
-            x = layer(x)
-        return x
+        for layer in self.layers[:-1]:
+            x = layer(x).relu()
+        return self.layers[-1](x)
 
     def parameters(self):
         params = []
