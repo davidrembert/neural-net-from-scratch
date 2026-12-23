@@ -41,3 +41,8 @@ class MLP:
         d = np.load(path)
         for i, p in enumerate(self.parameters()):
             p.data = d[f"arr_{i}"]
+
+def accuracy(n, x, y):
+    r = n(Tensor(x))
+    preds = r.data.argmax(axis=1)
+    return (preds == y).mean()

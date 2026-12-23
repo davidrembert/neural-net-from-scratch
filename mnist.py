@@ -3,11 +3,8 @@ from data import get_data
 from nn_tensor import MLP
 from tensor import Tensor
 import matplotlib.pyplot as plt
+from nn_tensor import accuracy
 
-def accuracy(n, x, y):
-    r = n(Tensor(x))
-    preds = r.data.argmax(axis=1)
-    return (preds == y).mean()
 
 n = MLP(784, [256, 128, 10])
 x_train, y_train, x_val, y_val, x_test, y_test = get_data()
